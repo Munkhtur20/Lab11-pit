@@ -1,7 +1,7 @@
 # Лаб 11 — Mutation testing (PIT)
 
-**Овог нэр:** Овог Нэр  
-**Оюутны код:** Оюутны код
+**Овог нэр:** Ц.Мөнхтөр  
+**Оюутны код:** B242270800  
 
 ```
 openjdk version "17.0.21.1" 2026-11-17
@@ -95,7 +95,7 @@ Java version: 17.0.21.1, vendor: Eclipse Adoptium, runtime: /Library/Java/JavaVi
 
 `scholarship()` дахь `gpa >= 3.8` → `gpa > 3.8` болгож `mvn test` ажиллуулсан (`results/mvn-test-manual-mutant.txt`).
 
-- Унасан тест: `java`, `scholarship_tier100_boundaries`
+- Унасан тест: `scholarship_tier100_boundaries`
 - Алдааны мөр: `org.opentest4j.AssertionFailedError: expected: <100> but was: <70>`; `[ERROR]   ScholarshipCalculatorTest.scholarship_tier100_boundaries:114 expected: <100> but was: <70>`
 - Учир нь B2-ийн `assertEquals(100, calc.scholarship(3.8, 15, false))` заагийн яг утгыг шалгадаг. Мутацитай код 70 буцаана. Дараа нь `git restore src/main`-ээр буцаасан, мутацитай код commit хийгээгүй.
 
