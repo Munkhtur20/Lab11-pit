@@ -75,3 +75,18 @@ Java version: 17.0.21.1, vendor: Eclipse Adoptium, runtime: /Library/Java/JavaVi
 | 54 | removed conditional - replaced comparison check with true (`scholarship`) | RemoveConditionalMutator_ORDER_IF | Тест дутуу | Нөхцөл үнэн/худал хоёр талыг яг утгаар шалгана (B1+B2) | Нөхцөлийн үр дүн эргэхэд буцаах утга өөрчлөгддөг, assertion сул тул тест дутуу. |
 
 Бүгдийг "Тест дутуу" гэж ангилсан: эдгээр мутант бүр бодит зан төлөвийг өөрчилдөг (өөр үсэг, өөр хувь, өөр голч буцаана), гэтэл Starter-ийн тест зөвхөн `assertNotNull` / муж шалгадаг тул ялгаж чадаагүй.
+
+## B: Тестүүдийг хүчтэй болгосон — гурван хэмжилт
+
+| Үе шат | Мутант | Killed | Survived | Mutation Coverage | Гаралт |
+|---|---|---|---|---|---|
+| Эхлэл | 63 | 17 | 46 | 27% | `results/pit-start.txt` |
+| B1 (яг утгын assertion) | 63 | 45 | 18 | 71% | `results/pit-B1.txt` |
+| B2 (зааг утгууд) | 63 | 63 | 0 | 100% | `results/pit-B2.txt` |
+
+- **B1:** `assertNotNull` болон муж шалгалтуудыг яг утгын `assertEquals` болгосон (`letterGrade`, `gpa` (delta 1e-9), `scholarship`).
+- **B2:** зааг утгууд (90/89.99, 80/79.99, 70/69.99, 60/59.99, 0, 100), scholarship-ийн 3.8/15, 3.4/12, 3.0 заагууд, оролтын хязгаар (gpa 0 ба 4, credits 0), gpa-гийн switch-ийн бүх үсэг нэмсэн.
+
+Эцэст нь амьд мутант үлдээгүй.
+
+![PIT эцсийн тайлан](images/pit-final.png)
